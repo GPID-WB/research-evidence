@@ -24,12 +24,33 @@ _RENAME_NOREPLACE = 1
 
 
 class SecureMutationError(OSError):
-    """A path identity or type changed at a secure mutation boundary."""
+    """A path identity or type changed at a secure mutation boundary.
+
+    Args:
+        *args: The message, or the error number and message, as for ``OSError``.
+
+    Returns:
+        An error that stops the write before the destination changes.
+
+    Example:
+        ``raise SecureMutationError("The destination changed.")`` stops a write.
+    """
 
 
 @dataclass(frozen=True)
 class ExpectedFileState:
-    """Authorized destination state carried into a pinned write transaction."""
+    """Authorized destination state carried into a pinned write transaction.
+
+    Args:
+        exists: Whether the destination must already exist.
+        sha256: Its lowercase SHA-256 when it exists; ``None`` when it must not.
+
+    Returns:
+        Expected state that a write compares with the destination.
+
+    Example:
+        ``ExpectedFileState(exists=False)`` authorizes first publication only.
+    """
 
     exists: bool
     sha256: Optional[str] = None

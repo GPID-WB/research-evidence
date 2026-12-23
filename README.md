@@ -15,7 +15,14 @@ journaled YAML persistence, a loopback API, and a derived browser review surface
 - Model loading: local-cache-only; setup-time acquisition is a separate future
   operation and is never triggered by scanning or review
 
-Set up the package with:
+Install the command `research-evidence` for use in any project with:
+
+```text
+uv tool install "git+https://github.com/GPID-WB/research-evidence"
+research-evidence --help
+```
+
+To work on the package itself, set it up from a clone with:
 
 ```text
 uv sync
